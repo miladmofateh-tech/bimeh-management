@@ -3,75 +3,131 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سامانه مدیریت بیمه</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پنل مشتری | سامانه مدیریت بیمه</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma;background:#f1f5fb;color:#183153}
+body{margin:0;font-family:Tahoma,sans-serif;background:#f1f5fb;color:#183153}
 header{background:#1455a0;color:white;padding:25px 18px}
-header h1{margin:0 0 8px;font-size:23px}
-main{max-width:650px;margin:auto;padding:18px}
-.card{background:white;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #0001}
-h2{font-size:17px}
-.services{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.service{background:#edf4ff;padding:17px 5px;text-align:center;border-radius:10px;font-size:13px}
-label{display:block;margin:12px 0 6px}
-input,select,button{width:100%;padding:12px;border-radius:8px;font-family:Tahoma;font-size:14px}
-input,select{border:1px solid #ccd8e8;background:white}
-button{border:0;background:#1455a0;color:white;margin-top:15px}
-#result{margin-top:12px;color:green}
-footer{text-align:center;padding:20px;color:#718096;font-size:12px}
+header h1{font-size:22px;margin:0 0 8px}
+header p{font-size:13px;margin:0}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:white;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 3px 14px #0001}
+h2{font-size:17px;margin-top:0}
+label{display:block;font-size:13px;margin:14px 0 7px}
+input,select,textarea,button{width:100%;padding:13px;border-radius:9px;font-family:Tahoma;font-size:14px}
+input,select,textarea{border:1px solid #ccd8e8;background:white}
+textarea{min-height:90px;resize:vertical}
+button{border:0;background:#1455a0;color:white;margin-top:16px;font-weight:bold}
+button:active{opacity:.8}
+.success{display:none;background:#e6f8ef;color:#087443;padding:15px;border-radius:10px;margin-top:15px;line-height:2}
+.code{font-size:20px;font-weight:bold;direction:ltr;text-align:center}
+.note{font-size:12px;color:#718096;line-height:2}
 </style>
 </head>
 <body>
 <header>
 <h1>سامانه مدیریت بیمه</h1>
-<p>مدیریت هوشمند درخواست‌های بیمه</p>
+<p>پنل مشتری | ثبت و پیگیری درخواست بیمه</p>
 </header>
 <main>
 <section class="card">
-<h2>رشته‌های بیمه</h2>
-<div class="services">
-<div class="service">🚗 شخص ثالث</div>
-<div class="service">🚘 بیمه بدنه</div>
-<div class="service">🏥 درمان تکمیلی</div>
-<div class="service">🏠 آتش‌سوزی</div>
-<div class="service">🏢 مسئولیت</div>
-<div class="service">🚚 باربری</div>
-<div class="service">🏗️ مهندسی</div>
-</div>
-</section>
-<section class="card">
-<h2>ثبت درخواست بیمه</h2>
+<h2>ثبت درخواست جدید</h2>
 <form id="requestForm">
 <label>نام و نام خانوادگی</label>
-<input id="name" required placeholder="نام خود را وارد کنید">
+<input id="name" required placeholder="نام کامل">
+
 <label>شماره تماس</label>
-<input id="phone" required type="tel" placeholder="شماره تماس">
+<input id="phone" required type="tel" inputmode="tel" placeholder="شماره تماس">
+
 <label>نوع بیمه</label>
 <select id="insurance" required>
-<option value="">انتخاب کنید</option>
-<option>شخص ثالث</option>
-<option>بدنه</option>
-<option>درمان تکمیلی</option>
-<option>آتش‌سوزی</option>
-<option>مسئولیت</option>
-<option>باربری</option>
-<option>مهندسی</option>
+<option value="">انتخاب نوع بیمه</option>
+<option>بیمه شخص ثالث</option>
+<option>بیمه بدنه</option>
+<option>بیمه درمان تکمیلی</option>
+<option>بیمه آتش‌سوزی</option>
+<option>بیمه مسئولیت</option>
+<option>بیمه باربری</option>
+<option>بیمه مهندسی</option>
 </select>
-<button type="submit">ثبت آزمایشی درخواست</button>
+
+<label>توضیحات درخواست</label>
+<textarea id="description" placeholder="مشخصات و توضیحات مورد نیاز را بنویسید"></textarea>
+
+<button type="submit">ثبت درخواست بیمه</button>
 </form>
-<div id="result"></div>
+
+<div class="success" id="success">
+درخواست آزمایشی شما ثبت شد.
+<div>کد پیگیری:</div>
+<div class="code" id="tracking"></div>
+<p class="note">کد پیگیری را یادداشت کنید.</p>
+</div>
 </section>
+
+<section class="card">
+<h2>پیگیری درخواست</h2>
+<label>کد پیگیری</label>
+<input id="searchCode" placeholder="کد پیگیری را وارد کنید">
+<button type="button" id="searchButton">جستجوی درخواست</button>
+<div id="searchResult" class="note"></div>
+</section>
+
+<p class="note">نسخه آزمایشی سامانه؛ اطلاعات فقط در حافظه مرورگر همین دستگاه ذخیره می‌شود. برای اطلاعات واقعی مشتریان مناسب نیست.</p>
 </main>
-<footer>نسخه اولیه آزمایشی سامانه مدیریت بیمه</footer>
+
 <script>
+const KEY = "bimeh_demo_requests";
+
+function getRequests(){
+  try {
+    return JSON.parse(localStorage.getItem(KEY) || "[]");
+  } catch(e) {
+    return [];
+  }
+}
+
 document.getElementById("requestForm").addEventListener("submit",function(e){
-e.preventDefault();
-const name=document.getElementById("name").value.trim();
-const insurance=document.getElementById("insurance").value;
-document.getElementById("result").textContent=
-"درخواست آزمایشی "+name+" برای بیمه "+insurance+" ثبت شد.";
+  e.preventDefault();
+
+  const request = {
+    code:"BM-" + Date.now().toString().slice(-9),
+    name:document.getElementById("name").value.trim(),
+    phone:document.getElementById("phone").value.trim(),
+    insurance:document.getElementById("insurance").value,
+    description:document.getElementById("description").value.trim(),
+    status:"در انتظار بررسی"
+  };
+
+  const requests = getRequests();
+  requests.push(request);
+
+  try {
+    localStorage.setItem(KEY,JSON.stringify(requests));
+  } catch(error) {
+    alert("ذخیره اطلاعات انجام نشد.");
+    return;
+  }
+
+  document.getElementById("tracking").textContent=request.code;
+  document.getElementById("success").style.display="block";
+  document.getElementById("requestForm").reset();
+});
+
+document.getElementById("searchButton").addEventListener("click",function(){
+  const code=document.getElementById("searchCode").value.trim();
+  const request=getRequests().find(x=>x.code===code);
+  const result=document.getElementById("searchResult");
+
+  if(!request){
+    result.textContent="درخواستی با این کد در این مرورگر پیدا نشد.";
+    return;
+  }
+
+  result.textContent="نام: "+request.name+
+    " | نوع بیمه: "+request.insurance+
+    " | وضعیت: "+request.status;
 });
 </script>
 </body>
