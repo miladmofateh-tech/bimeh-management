@@ -2,810 +2,824 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>سامانه مدیریت بیمه</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f1f5f9;
-      color: #172554;
-      line-height: 1.8;
-    }
-    header {
-      background: #123b70;
-      color: white;
-      padding: 22px 16px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: 23px; }
-    header p { margin: 5px 0 0; color: #dbeafe; }
-    nav {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px;
-      background: white;
-      border-bottom: 1px solid #dbe3ee;
-    }
-    button, .nav-button {
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font: inherit;
-      cursor: pointer;
-      background: #1d4ed8;
-      color: white;
-    }
-    button:hover { opacity: .9; }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-    .secondary { background: #475569; }
-    .danger { background: #b91c1c; }
-    main {
-      width: min(950px, 94%);
-      margin: 22px auto 50px;
-    }
-    .card {
-      background: white;
-      padding: 20px;
-      margin-bottom: 18px;
-      border-radius: 12px;
-      box-shadow: 0 3px 14px #0f172a12;
-    }
-    h2 { font-size: 19px; margin-top: 0; color: #123b70; }
-    label {
-      display: block;
-      font-weight: bold;
-      margin: 12px 0 5px;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font: inherit;
-      background: white;
-    }
-    textarea { min-height: 90px; resize: vertical; }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid #93c5fd;
-      border-color: #2563eb;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .message {
-      margin-top: 12px;
-      padding: 10px;
-      border-radius: 8px;
-      display: none;
-      overflow-wrap: anywhere;
-    }
-    .success { display: block; background: #dcfce7; color: #166534; }
-    .error { display: block; background: #fee2e2; color: #991b1b; }
-    .info { display: block; background: #dbeafe; color: #1e40af; }
-    .hidden { display: none !important; }
-    .request {
-      border: 1px solid #dbe3ee;
-      border-radius: 10px;
-      padding: 15px;
-      margin: 14px 0;
-      overflow-wrap: anywhere;
-    }
-    .request h3 { margin: 0 0 8px; color: #123b70; }
-    .request p { margin: 4px 0; }
-    .file-link {
-      display: inline-block;
-      margin: 5px 5px 5px 0;
-      color: #1d4ed8;
-    }
-    .tracking-code {
-      direction: ltr;
-      display: inline-block;
-      font-weight: bold;
-      font-size: 20px;
-      background: #dbeafe;
-      padding: 5px 12px;
-      border-radius: 7px;
-      color: #1e40af;
-    }
-    .small { font-size: 13px; color: #64748b; }
-    footer {
-      text-align: center;
-      padding: 18px;
-      color: #64748b;
-      font-size: 13px;
-    }
-    @media (max-width: 650px) {
-      .grid { grid-template-columns: 1fr; }
-      .card { padding: 15px; }
-      header h1 { font-size: 20px; }
-    }
-  </style>
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سامانه مدیریت بیمه</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#f1f5f9;color:#172554;
+  font-family:Tahoma,Arial,sans-serif;line-height:1.8
+}
+header{background:#123b70;color:white;text-align:center;padding:22px}
+header h1{margin:0;font-size:23px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;background:white;padding:12px}
+main{width:min(950px,94%);margin:22px auto}
+.card{
+  background:white;padding:20px;margin-bottom:18px;
+  border-radius:12px;box-shadow:0 3px 14px #0f172a12
+}
+h2{font-size:19px;color:#123b70;margin-top:0}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{
+  width:100%;padding:11px;border:1px solid #cbd5e1;
+  border-radius:8px;font:inherit;background:white
+}
+textarea{min-height:80px}
+button{
+  border:0;border-radius:8px;padding:10px 16px;
+  font:inherit;background:#1d4ed8;color:white;cursor:pointer;margin:4px 0
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#475569}
+.danger{background:#b91c1c}
+.message{display:none;margin-top:12px;padding:10px;border-radius:8px;overflow-wrap:anywhere}
+.success{display:block;background:#dcfce7;color:#166534}
+.error{display:block;background:#fee2e2;color:#991b1b}
+.info{display:block;background:#dbeafe;color:#1e40af}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.request{border:1px solid #dbe3ee;border-radius:10px;padding:14px;margin:14px 0;overflow-wrap:anywhere}
+.request h3{margin:0;color:#123b70}
+.request p{margin:4px 0}
+.code{
+  display:inline-block;direction:ltr;background:#dbeafe;
+  color:#1e40af;padding:5px 10px;border-radius:7px;font-weight:bold
+}
+.small{font-size:13px;color:#64748b}
+a{color:#1d4ed8}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:15px}}
+</style>
+</head>
+
+<body>
 <header>
   <h1>سامانه مدیریت بیمه</h1>
-  <p>ثبت درخواست، پیگیری و مدیریت خدمات بیمه‌ای</p>
+  <p>ثبت درخواست، پیگیری و مدیریت بیمه</p>
 </header>
 
 <nav>
-  <button type="button" onclick="showSection('customerSection')">ثبت درخواست بیمه</button>
-  <button type="button" onclick="showSection('trackingSection')">پیگیری درخواست</button>
-  <button type="button" onclick="showSection('loginSection')">ورود اپراتور</button>
+  <button onclick="showSection('customerSection')">ثبت درخواست</button>
+  <button onclick="showSection('trackingSection')">پیگیری با کد</button>
+  <button onclick="showSection('customerLoginSection')">ورود مشتری</button>
+  <button onclick="showSection('operatorLoginSection')">ورود اپراتور</button>
 </nav>
 
 <main>
 
-  <!-- ثبت درخواست مشتری -->
-  <section id="customerSection" class="card">
-    <h2>ثبت درخواست بیمه</h2>
-    <p>اطلاعات زیر را وارد کنید تا درخواست شما ثبت شود.</p>
+<!-- ثبت درخواست -->
+<section id="customerSection" class="card">
+<h2>ثبت درخواست بیمه</h2>
 
-    <form id="requestForm">
-      <div class="grid">
-        <div>
-          <label for="customerName">نام و نام خانوادگی</label>
-          <input id="customerName" type="text" maxlength="100" required>
-        </div>
-        <div>
-          <label for="customerPhone">شماره موبایل</label>
-          <input id="customerPhone" type="tel" inputmode="tel"
-                 maxlength="20" placeholder="مثلاً 09123456789" required>
-        </div>
-      </div>
-
-      <label for="insuranceType">نوع بیمه</label>
-      <select id="insuranceType" required>
-        <option value="">انتخاب کنید</option>
-        <option value="شخص ثالث">شخص ثالث</option>
-        <option value="بدنه">بدنه</option>
-        <option value="درمان تکمیلی">درمان تکمیلی</option>
-        <option value="آتش‌سوزی">آتش‌سوزی</option>
-        <option value="مسئولیت">مسئولیت</option>
-        <option value="باربری">باربری</option>
-        <option value="مهندسی">مهندسی</option>
-      </select>
-
-      <label for="description">توضیحات درخواست</label>
-      <textarea id="description" maxlength="3000"
-        placeholder="نیاز یا توضیحات خود را بنویسید..."></textarea>
-
-      <label for="requestFiles">فایل‌های مربوط به درخواست (اختیاری)</label>
-      <input id="requestFiles" type="file" multiple
-             accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
-      <p class="small">
-        فرمت مجاز: PDF، JPG، JPEG و PNG؛ حداکثر ۱۰ مگابایت برای هر فایل.
-        مدارک هویتی یا اطلاعات مالی حساس را در این نسخه آزمایشی بارگذاری نکنید.
-      </p>
-
-      <button id="submitRequestButton" type="submit">ثبت درخواست</button>
-      <div id="requestMessage" class="message" role="status"></div>
-    </form>
-
-    <div id="trackingResult" class="hidden">
-      <p>درخواست شما با موفقیت ثبت شد.</p>
-      <p>کد پیگیری شما:</p>
-      <p id="newTrackingCode" class="tracking-code"></p>
-      <button type="button" class="secondary" id="copyTrackingButton">کپی کد پیگیری</button>
-      <p class="small">کد پیگیری را نگه دارید تا بتوانید وضعیت درخواست را مشاهده کنید.</p>
+<form id="requestForm">
+  <div class="grid">
+    <div>
+      <label>نام و نام خانوادگی</label>
+      <input id="customerName" required maxlength="100">
     </div>
-  </section>
+    <div>
+      <label>شماره موبایل</label>
+      <input id="customerPhone" type="tel" inputmode="tel"
+             placeholder="09123456789" required>
+    </div>
+  </div>
 
-  <!-- پیگیری درخواست -->
-  <section id="trackingSection" class="card hidden">
-    <h2>پیگیری درخواست</h2>
-    <form id="trackingForm">
-      <label for="trackingCodeInput">کد پیگیری</label>
-      <input id="trackingCodeInput" type="text" required
-             placeholder="کد پیگیری را وارد کنید" dir="ltr">
-      <button type="submit">استعلام وضعیت</button>
-    </form>
-    <div id="trackingMessage" class="message" role="status"></div>
-  </section>
+  <label>نوع بیمه</label>
+  <select id="insuranceType" required>
+    <option value="">انتخاب کنید</option>
+    <option>شخص ثالث</option>
+    <option>بدنه</option>
+    <option>درمان تکمیلی</option>
+    <option>آتش‌سوزی</option>
+    <option>مسئولیت</option>
+    <option>باربری</option>
+    <option>مهندسی</option>
+  </select>
 
-  <!-- ورود اپراتور -->
-  <section id="loginSection" class="card hidden">
-    <h2>ورود اپراتور و مدیر</h2>
-    <form id="loginForm">
-      <label for="loginEmail">ایمیل</label>
-      <input id="loginEmail" type="email" autocomplete="username" required>
+  <label>توضیحات</label>
+  <textarea id="description" maxlength="3000"></textarea>
 
-      <label for="loginPassword">رمز عبور</label>
-      <input id="loginPassword" type="password"
-             autocomplete="current-password" required>
+  <label>فایل‌های مربوط به درخواست</label>
+  <input id="requestFiles" type="file" multiple
+         accept=".pdf,.jpg,.jpeg,.png">
+  <p class="small">حداکثر ۵ فایل، هر فایل حداکثر ۱۰ مگابایت. فقط PDF و تصویر.</p>
 
-      <button id="loginButton" type="submit">ورود به پنل</button>
-    </form>
-    <div id="loginMessage" class="message" role="status"></div>
-  </section>
+  <button id="submitRequestButton" type="submit">ثبت درخواست</button>
+  <div id="requestMessage" class="message"></div>
+</form>
 
-  <!-- پنل اپراتور -->
-  <section id="operatorSection" class="card hidden">
-    <h2>پنل مدیریت درخواست‌ها</h2>
-    <p id="staffWelcome"></p>
-    <button type="button" id="refreshButton">به‌روزرسانی درخواست‌ها</button>
-    <button type="button" class="danger" id="logoutButton">خروج</button>
-    <div id="operatorMessage" class="message" role="status"></div>
-    <div id="requestsList"></div>
-  </section>
+<div id="trackingResult" class="hidden">
+  <h3>درخواست ثبت شد</h3>
+  <p>کد پیگیری:</p>
+  <p id="newTrackingCode" class="code"></p>
+  <button id="copyTrackingButton">کپی کد پیگیری</button>
+</div>
+</section>
+
+<!-- پیگیری عمومی -->
+<section id="trackingSection" class="card hidden">
+<h2>پیگیری درخواست</h2>
+<form id="trackingForm">
+  <label>کد پیگیری</label>
+  <input id="trackingCodeInput" dir="ltr" required>
+  <button type="submit">بررسی وضعیت</button>
+</form>
+<div id="trackingMessage" class="message"></div>
+</section>
+
+<!-- ورود مشتری -->
+<section id="customerLoginSection" class="card hidden">
+<h2>ورود مشتری</h2>
+<p class="small">با شماره موبایل و رمز عبوری که اپراتور در اختیارتان گذاشته وارد شوید.</p>
+
+<form id="customerLoginForm">
+  <label>شماره موبایل</label>
+  <input id="customerLoginPhone" type="tel"
+         placeholder="09123456789" required>
+
+  <label>رمز عبور</label>
+  <input id="customerLoginPassword" type="password"
+         autocomplete="current-password" required>
+
+  <button id="customerLoginButton" type="submit">ورود به حساب مشتری</button>
+</form>
+<div id="customerLoginMessage" class="message"></div>
+</section>
+
+<!-- پنل مشتری -->
+<section id="customerPanel" class="card hidden">
+<h2>پنل اختصاصی مشتری</h2>
+<p id="customerWelcome"></p>
+<button id="customerRefreshButton">به‌روزرسانی درخواست‌ها</button>
+<button id="customerLogoutButton" class="danger">خروج</button>
+<div id="customerPanelMessage" class="message"></div>
+<div id="customerRequests"></div>
+</section>
+
+<!-- ورود اپراتور -->
+<section id="operatorLoginSection" class="card hidden">
+<h2>ورود اپراتور و مدیر</h2>
+
+<form id="operatorLoginForm">
+  <label>ایمیل</label>
+  <input id="operatorEmail" type="email" required autocomplete="username">
+
+  <label>رمز عبور</label>
+  <input id="operatorPassword" type="password" required autocomplete="current-password">
+
+  <button id="operatorLoginButton" type="submit">ورود</button>
+</form>
+<div id="operatorLoginMessage" class="message"></div>
+</section>
+
+<!-- پنل اپراتور -->
+<section id="operatorPanel" class="card hidden">
+<h2>پنل مدیریت</h2>
+<p id="staffWelcome"></p>
+<button id="refreshButton">به‌روزرسانی درخواست‌ها</button>
+<button id="logoutButton" class="danger">خروج</button>
+
+<div id="operatorMessage" class="message"></div>
+
+<!-- ساخت حساب مشتری -->
+<div class="card">
+<h2>ایجاد حساب مشتری</h2>
+<p class="small">اپراتور می‌تواند برای مشتری حساب کاربری بسازد.</p>
+
+<form id="createCustomerForm">
+  <label>نام و نام خانوادگی مشتری</label>
+  <input id="newCustomerName" maxlength="100" required>
+
+  <label>شماره موبایل مشتری</label>
+  <input id="newCustomerPhone" type="tel"
+         placeholder="09123456789" required>
+
+  <button id="createCustomerButton" type="submit">ایجاد حساب مشتری</button>
+</form>
+
+<div id="createCustomerMessage" class="message"></div>
+
+<div id="newCustomerCredentials" class="hidden">
+  <h3>اطلاعات ورود مشتری</h3>
+  <p>شماره موبایل: <strong id="createdCustomerPhone"></strong></p>
+  <p>رمز موقت: <strong id="createdCustomerPassword" dir="ltr"></strong></p>
+  <button id="copyCustomerCredentials">کپی اطلاعات ورود</button>
+  <p class="small">رمز را به صورت امن به مشتری تحویل بده. این رمز فقط همین بار نمایش داده می‌شود.</p>
+</div>
+</div>
+
+<h2>فهرست درخواست‌های بیمه</h2>
+<div id="requestsList"></div>
+</section>
 
 </main>
 
-<footer>
-  سامانه مدیریت بیمه
-</footer>
+<footer>سامانه مدیریت بیمه</footer>
 
-<!-- کتابخانه Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 "use strict";
 
-/* تنظیمات اتصال */
+/* تنظیمات Supabase */
 const SUPABASE_URL = "https://erfwexbftnqrcvntrvye.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Xr5ZnYb3dl0rpBUN5nm1JQ_vsgmWQYX";
-const STORAGE_BUCKET = "request-files";
+const BUCKET = "request-files";
 
 let db = null;
 let currentUser = null;
 let currentRole = null;
-let lastCreatedTrackingCode = "";
+let lastTrackingCode = "";
+let lastCredentials = "";
 
 /* ابزارهای عمومی */
-function $(id) {
-  return document.getElementById(id);
-}
+const $ = id => document.getElementById(id);
 
-function showMessage(id, message, type) {
-  const element = $(id);
-  if (!element) return;
-  element.textContent = message;
-  element.className = "message " + type;
-}
-
-function clearMessage(id) {
-  const element = $(id);
-  if (!element) return;
-  element.textContent = "";
-  element.className = "message";
-}
-
-function showSection(sectionId) {
+function showSection(id) {
   [
     "customerSection",
     "trackingSection",
-    "loginSection",
-    "operatorSection"
-  ].forEach(id => $(id).classList.add("hidden"));
+    "customerLoginSection",
+    "customerPanel",
+    "operatorLoginSection",
+    "operatorPanel"
+  ].forEach(x => $(x).classList.add("hidden"));
 
-  $(sectionId).classList.remove("hidden");
+  $(id).classList.remove("hidden");
+}
+
+function message(id, text, type) {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "message " + type;
+}
+
+function clearMessage(id) {
+  $(id).textContent = "";
+  $(id).className = "message";
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
+}
+
+function normalizePhone(value) {
+  let p = String(value).replace(/[۰-۹]/g, d =>
+    String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+  ).replace(/[٠-٩]/g, d =>
+    String("٠١٢٣٤٥٦٧٨٩".indexOf(d))
+  ).replace(/[\s()-]/g, "");
+
+  if (p.startsWith("0098")) p = "+" + p.slice(2);
+  if (p.startsWith("09")) p = "+98" + p.slice(1);
+  if (p.startsWith("989")) p = "+" + p;
+
+  if (!/^\+989\d{9}$/.test(p)) {
+    throw new Error("شماره موبایل باید معتبر و با 09 شروع شود.");
+  }
+  return p;
 }
 
 function createTrackingCode() {
-  const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
-  const timePart = Date.now().toString().slice(-7);
-  return "BM-" + timePart + "-" + randomPart;
+  return "BM-" + Date.now().toString().slice(-8) + "-" +
+    Math.random().toString(36).slice(2,7).toUpperCase();
 }
 
 function safeFileName(name) {
-  return name
-    .replace(/[^\w.\-آ-ی]/g, "_")
-    .slice(-100);
+  return name.replace(/[^\w.\-آ-ی]/g,"_").slice(-100);
 }
 
 function formatDate(value) {
   if (!value) return "نامشخص";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "نامشخص";
-  return date.toLocaleString("fa-IR");
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? "نامشخص" : d.toLocaleString("fa-IR");
 }
 
-/* راه‌اندازی اتصال */
-function initializeSupabase() {
-  if (!window.supabase || !window.supabase.createClient) {
-    showMessage(
-      "loginMessage",
-      "کتابخانه اتصال بارگذاری نشده است. اینترنت یا دسترسی به CDN را بررسی کنید و صفحه را دوباره بارگذاری کنید.",
-      "error"
-    );
-    showMessage(
-      "requestMessage",
-      "اتصال سامانه برقرار نشد. صفحه را دوباره بارگذاری کنید.",
-      "error"
-    );
-    return false;
-  }
-
-  try {
-    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    return true;
-  } catch (error) {
-    showMessage("loginMessage", "خطا در راه‌اندازی اتصال: " + error.message, "error");
-    return false;
-  }
+/* راه‌اندازی */
+if (window.supabase && window.supabase.createClient) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+} else {
+  message("requestMessage","کتابخانه Supabase بارگذاری نشده است. اینترنت را بررسی کنید.","error");
+  message("customerLoginMessage","کتابخانه اتصال بارگذاری نشده است.","error");
+  message("operatorLoginMessage","کتابخانه اتصال بارگذاری نشده است.","error");
 }
 
 /* ثبت درخواست مشتری */
-$("requestForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
+$("requestForm").addEventListener("submit", async e => {
+  e.preventDefault();
   clearMessage("requestMessage");
 
-  if (!db) {
-    showMessage("requestMessage", "اتصال سامانه برقرار نیست. صفحه را دوباره بارگذاری کنید.", "error");
-    return;
-  }
+  if (!db) return message("requestMessage","اتصال سامانه برقرار نیست.","error");
 
-  const button = $("submitRequestButton");
-  button.disabled = true;
-  button.textContent = "در حال ثبت درخواست...";
+  const btn = $("submitRequestButton");
+  btn.disabled = true;
+  btn.textContent = "در حال ثبت...";
 
   let uploadedPaths = [];
 
   try {
-    const customerName = $("customerName").value.trim();
-    const phone = $("customerPhone").value.trim();
-    const insuranceType = $("insuranceType").value;
+    const name = $("customerName").value.trim();
+    const phone = normalizePhone($("customerPhone").value);
+    const type = $("insuranceType").value;
     const description = $("description").value.trim();
     const files = Array.from($("requestFiles").files || []);
 
-    if (customerName.length < 2) {
-      throw new Error("نام و نام خانوادگی را صحیح وارد کنید.");
-    }
+    if (name.length < 2) throw new Error("نام مشتری معتبر نیست.");
+    if (!type) throw new Error("نوع بیمه را انتخاب کنید.");
+    if (files.length > 5) throw new Error("حداکثر ۵ فایل مجاز است.");
 
-    if (!/^[0-9۰-۹+\-\s()]{8,20}$/.test(phone)) {
-      throw new Error("شماره موبایل واردشده معتبر نیست.");
-    }
-
-    if (!insuranceType) {
-      throw new Error("نوع بیمه را انتخاب کنید.");
-    }
-
-    if (files.length > 5) {
-      throw new Error("حداکثر ۵ فایل می‌توانید بارگذاری کنید.");
-    }
-
-    const allowedTypes = [
-      "application/pdf",
-      "image/jpeg",
-      "image/png"
-    ];
-
-    for (const file of files) {
-      if (!allowedTypes.includes(file.type)) {
-        throw new Error("فقط فایل PDF، JPG، JPEG و PNG مجاز است.");
-      }
-      if (file.size > 10 * 1024 * 1024) {
+    for (const f of files) {
+      if (!["application/pdf","image/jpeg","image/png"].includes(f.type))
+        throw new Error("فرمت فایل مجاز نیست.");
+      if (f.size > 10 * 1024 * 1024)
         throw new Error("حجم هر فایل نباید بیشتر از ۱۰ مگابایت باشد.");
-      }
     }
 
-    const trackingCode = createTrackingCode();
+    const code = createTrackingCode();
 
-    /* ابتدا فایل‌ها بارگذاری می‌شوند */
-    for (let i = 0; i < files.length; i++) {
+    for (let i=0; i<files.length; i++) {
       const file = files[i];
-      const path = trackingCode + "/" + i + "_" +
-        Date.now() + "_" + safeFileName(file.name);
+      const path = code + "/" + i + "_" + Date.now() + "_" + safeFileName(file.name);
 
-      const { error: uploadError } = await db.storage
-        .from(STORAGE_BUCKET)
-        .upload(path, file, {
-          cacheControl: "3600",
-          upsert: false
-        });
+      const {error} = await db.storage.from(BUCKET).upload(path,file,{
+        cacheControl:"3600",upsert:false
+      });
 
-      if (uploadError) {
-        throw new Error("خطا در بارگذاری فایل: " + uploadError.message);
-      }
-
+      if (error) throw new Error("خطا در بارگذاری فایل: " + error.message);
       uploadedPaths.push(path);
     }
 
-    /* سپس اطلاعات درخواست ثبت می‌شود */
-    const { error: insertError } = await db
-      .from("insurance_requests")
-      .insert({
-        tracking_code: trackingCode,
-        customer_name: customerName,
-        phone: phone,
-        insurance_type: insuranceType,
-        description: description,
-        status: "در انتظار بررسی"
-      });
+    const {error} = await db.from("insurance_requests").insert({
+      tracking_code:code,
+      customer_name:name,
+      phone:phone,
+      insurance_type:type,
+      description:description,
+      status:"در انتظار بررسی"
+    });
 
-    if (insertError) {
-      throw new Error("ثبت اطلاعات درخواست ناموفق بود: " + insertError.message);
-    }
+    if (error) throw new Error("خطا در ثبت درخواست: " + error.message);
 
-    lastCreatedTrackingCode = trackingCode;
-    $("newTrackingCode").textContent = trackingCode;
+    lastTrackingCode = code;
+    $("newTrackingCode").textContent = code;
     $("trackingResult").classList.remove("hidden");
     $("requestForm").reset();
 
-    showMessage(
-      "requestMessage",
-      "درخواست شما با موفقیت ثبت شد.",
-      "success"
-    );
+    message("requestMessage","درخواست با موفقیت ثبت شد.","success");
 
-  } catch (error) {
-    /* اگر ثبت درخواست شکست خورد، فایل‌های بارگذاری‌شده پاک می‌شوند */
-    if (uploadedPaths.length > 0) {
-      try {
-        await db.storage.from(STORAGE_BUCKET).remove(uploadedPaths);
-      } catch (cleanupError) {
-        console.error("خطا در پاک‌سازی فایل‌ها:", cleanupError);
-      }
+  } catch(err) {
+    if (uploadedPaths.length) {
+      await db.storage.from(BUCKET).remove(uploadedPaths);
     }
-
-    showMessage(
-      "requestMessage",
-      error.message || "خطای نامشخص هنگام ثبت درخواست.",
-      "error"
-    );
+    message("requestMessage",err.message || "خطای نامشخص","error");
   } finally {
-    button.disabled = false;
-    button.textContent = "ثبت درخواست";
+    btn.disabled = false;
+    btn.textContent = "ثبت درخواست";
   }
 });
 
 /* کپی کد پیگیری */
-$("copyTrackingButton").addEventListener("click", async function() {
-  if (!lastCreatedTrackingCode) return;
-
+$("copyTrackingButton").addEventListener("click", async () => {
+  if (!lastTrackingCode) return;
   try {
-    await navigator.clipboard.writeText(lastCreatedTrackingCode);
-    showMessage("requestMessage", "کد پیگیری کپی شد.", "success");
-  } catch (error) {
-    showMessage("requestMessage", "کپی خودکار ممکن نیست؛ کد را دستی یادداشت کنید.", "info");
+    await navigator.clipboard.writeText(lastTrackingCode);
+    message("requestMessage","کد پیگیری کپی شد.","success");
+  } catch {
+    message("requestMessage","کد را دستی کپی کنید.","info");
   }
 });
 
-/* استعلام وضعیت */
-$("trackingForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
+/* پیگیری با کد */
+$("trackingForm").addEventListener("submit", async e => {
+  e.preventDefault();
   clearMessage("trackingMessage");
 
-  if (!db) {
-    showMessage("trackingMessage", "اتصال سامانه برقرار نیست.", "error");
-    return;
+  try {
+    const code = $("trackingCodeInput").value.trim();
+    const {data,error} = await db.rpc("track_request",{p_code:code});
+    if (error) throw error;
+
+    if (!data || !data.length) {
+      return message("trackingMessage","درخواستی پیدا نشد.","error");
+    }
+
+    message("trackingMessage",
+      "کد: " + data[0].tracking_code + " | وضعیت: " + data[0].status,
+      "success"
+    );
+  } catch(err) {
+    message("trackingMessage","خطا: " + err.message,"error");
   }
+});
 
-  const code = $("trackingCodeInput").value.trim();
+/* ورود مشتری با شماره و رمز */
+$("customerLoginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  clearMessage("customerLoginMessage");
 
-  if (!code) {
-    showMessage("trackingMessage", "کد پیگیری را وارد کنید.", "error");
-    return;
-  }
-
-  showMessage("trackingMessage", "در حال بررسی...", "info");
+  const btn = $("customerLoginButton");
+  btn.disabled = true;
+  btn.textContent = "در حال ورود...";
 
   try {
-    const { data, error } = await db.rpc("track_request", {
-      p_code: code
+    const phone = normalizePhone($("customerLoginPhone").value);
+    const password = $("customerLoginPassword").value;
+
+    const {data,error} = await db.auth.signInWithPassword({
+      phone:phone,
+      password:password
     });
 
     if (error) throw error;
+    if (!data.user) throw new Error("حساب مشتری پیدا نشد.");
 
-    if (!data || data.length === 0) {
-      showMessage("trackingMessage", "درخواستی با این کد پیگیری پیدا نشد.", "error");
+    currentUser = data.user;
+    currentRole = "customer";
+
+    $("customerWelcome").textContent =
+      "خوش آمدید " + (data.user.user_metadata?.customer_name || phone);
+
+    $("customerLoginForm").reset();
+    showSection("customerPanel");
+    await loadCustomerRequests();
+
+  } catch(err) {
+    message("customerLoginMessage","ورود ناموفق: " + err.message,"error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "ورود به حساب مشتری";
+  }
+});
+
+/* نمایش درخواست‌های مشتری */
+async function loadCustomerRequests() {
+  clearMessage("customerPanelMessage");
+  $("customerRequests").innerHTML = "<p>در حال دریافت درخواست‌ها...</p>";
+
+  try {
+    const {data,error} = await db
+      .from("insurance_requests")
+      .select("id,tracking_code,insurance_type,status,created_at,insurer,premium_toman")
+      .eq("customer_user_id",currentUser.id)
+      .order("created_at",{ascending:false});
+
+    if (error) throw error;
+
+    if (!data || !data.length) {
+      $("customerRequests").innerHTML =
+        "<p>هنوز درخواستی به حساب شما متصل نشده است. با اپراتور تماس بگیرید.</p>";
       return;
     }
 
-    const result = data[0];
+    $("customerRequests").innerHTML = "";
 
-    showMessage(
-      "trackingMessage",
-      "کد پیگیری: " + result.tracking_code +
-      " | وضعیت درخواست: " + result.status,
-      "success"
-    );
+    data.forEach(r => {
+      const div = document.createElement("div");
+      div.className = "request";
+      div.innerHTML = `
+        <h3>${escapeHTML(r.insurance_type)}</h3>
+        <p>تاریخ ثبت: ${escapeHTML(formatDate(r.created_at))}</p>
+        <p>وضعیت: <strong>${escapeHTML(r.status)}</strong></p>
+        <p>شرکت بیمه: ${escapeHTML(r.insurer || "در حال بررسی")}</p>
+        <p>مبلغ حق‌بیمه: ${r.premium_toman == null ? "اعلام نشده" : escapeHTML(Number(r.premium_toman).toLocaleString("fa-IR")) + " تومان"}</p>
+        <p>کد پیگیری: <span class="code">${escapeHTML(r.tracking_code)}</span></p>
+        <button class="copy-code">کپی کد پیگیری</button>
+      `;
 
-  } catch (error) {
-    showMessage(
-      "trackingMessage",
-      "خطا در استعلام: " + error.message,
-      "error"
-    );
+      div.querySelector(".copy-code").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(r.tracking_code);
+          message("customerPanelMessage","کد پیگیری کپی شد.","success");
+        } catch {
+          message("customerPanelMessage","کپی خودکار ممکن نیست. کد را دستی کپی کنید.","info");
+        }
+      });
+
+      $("customerRequests").appendChild(div);
+    });
+
+  } catch(err) {
+    $("customerRequests").innerHTML = "";
+    message("customerPanelMessage","خطا در دریافت درخواست‌ها: " + err.message,"error");
   }
+}
+
+$("customerRefreshButton").addEventListener("click",loadCustomerRequests);
+
+$("customerLogoutButton").addEventListener("click",async () => {
+  await db.auth.signOut();
+  currentUser = null;
+  currentRole = null;
+  showSection("customerLoginSection");
+  message("customerLoginMessage","از حساب خارج شدید.","success");
 });
 
 /* ورود اپراتور */
-$("loginForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-  clearMessage("loginMessage");
+$("operatorLoginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  clearMessage("operatorLoginMessage");
 
-  if (!db) {
-    showMessage("loginMessage", "اتصال سامانه برقرار نیست. صفحه را دوباره بارگذاری کنید.", "error");
-    return;
-  }
-
-  const button = $("loginButton");
-  button.disabled = true;
-  button.textContent = "در حال ورود...";
+  const btn = $("operatorLoginButton");
+  btn.disabled = true;
 
   try {
-    const email = $("loginEmail").value.trim();
-    const password = $("loginPassword").value;
-
-    const { data, error } = await db.auth.signInWithPassword({
-      email: email,
-      password: password
+    const {data,error} = await db.auth.signInWithPassword({
+      email:$("operatorEmail").value.trim(),
+      password:$("operatorPassword").value
     });
 
     if (error) throw error;
+    if (!data.user) throw new Error("کاربر پیدا نشد.");
 
-    if (!data.user) {
-      throw new Error("اطلاعات کاربر دریافت نشد.");
+    const {data:role,error:roleError} = await db
+      .from("user_roles")
+      .select("role")
+      .eq("user_id",data.user.id)
+      .maybeSingle();
+
+    if (roleError) throw roleError;
+
+    if (!role || !["operator","manager"].includes(role.role)) {
+      await db.auth.signOut();
+      throw new Error("این حساب دسترسی اپراتور یا مدیر ندارد.");
     }
 
     currentUser = data.user;
-
-    const { data: roleData, error: roleError } = await db
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", currentUser.id)
-      .maybeSingle();
-
-    if (roleError) {
-      throw new Error("خطا در دریافت نقش کاربر: " + roleError.message);
-    }
-
-    if (!roleData || !["operator", "manager"].includes(roleData.role)) {
-      await db.auth.signOut();
-      currentUser = null;
-      throw new Error("برای این حساب کاربری نقش اپراتور یا مدیر تعریف نشده است.");
-    }
-
-    currentRole = roleData.role;
+    currentRole = role.role;
 
     $("staffWelcome").textContent =
-      "کاربر واردشده: " + currentUser.email +
-      " | نقش: " + (currentRole === "manager" ? "مدیر" : "اپراتور");
+      "کاربر: " + data.user.email + " | نقش: " + role.role;
 
-    $("loginForm").reset();
-    showSection("operatorSection");
+    $("operatorLoginForm").reset();
+    showSection("operatorPanel");
     await loadRequests();
 
-  } catch (error) {
-    showMessage(
-      "loginMessage",
-      "ورود ناموفق بود: " + (error.message || "خطای نامشخص"),
-      "error"
-    );
+  } catch(err) {
+    message("operatorLoginMessage","ورود ناموفق: " + err.message,"error");
   } finally {
-    button.disabled = false;
-    button.textContent = "ورود به پنل";
+    btn.disabled = false;
   }
 });
 
-/* دریافت فهرست درخواست‌ها */
+/* ایجاد حساب مشتری با Edge Function */
+$("createCustomerForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  clearMessage("createCustomerMessage");
+  $("newCustomerCredentials").classList.add("hidden");
+
+  const btn = $("createCustomerButton");
+  btn.disabled = true;
+  btn.textContent = "در حال ایجاد حساب...";
+
+  try {
+    if (!currentUser || !["operator","manager"].includes(currentRole)) {
+      throw new Error("ابتدا باید اپراتور وارد حساب شود.");
+    }
+
+    const phone = normalizePhone($("newCustomerPhone").value);
+    const customer_name = $("newCustomerName").value.trim();
+
+    const {data,error} = await db.functions.invoke(
+      "create-customer-account",
+      {body:{phone,customer_name}}
+    );
+
+    if (error) {
+      let detail = error.message;
+      try {
+        const body = await error.context.json();
+        if (body.error) detail = body.error;
+      } catch {}
+      throw new Error(detail);
+    }
+
+    if (!data || !data.success) {
+      throw new Error(data?.error || "ساخت حساب ناموفق بود.");
+    }
+
+    $("createdCustomerPhone").textContent = data.phone;
+    $("createdCustomerPassword").textContent = data.temporary_password;
+
+    lastCredentials =
+      "شماره موبایل: " + data.phone +
+      "\nرمز موقت: " + data.temporary_password;
+
+    $("newCustomerCredentials").classList.remove("hidden");
+
+    message(
+      "createCustomerMessage",
+      "حساب مشتری ایجاد شد. تعداد درخواست‌های متصل‌شده: " +
+      data.linked_requests,
+      "success"
+    );
+
+    $("createCustomerForm").reset();
+
+  } catch(err) {
+    message("createCustomerMessage","خطا: " + err.message,"error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "ایجاد حساب مشتری";
+  }
+});
+
+/* کپی اطلاعات ورود مشتری */
+$("copyCustomerCredentials").addEventListener("click",async () => {
+  if (!lastCredentials) return;
+  try {
+    await navigator.clipboard.writeText(lastCredentials);
+    message("createCustomerMessage","اطلاعات ورود کپی شد.","success");
+  } catch {
+    message("createCustomerMessage","اطلاعات را دستی یادداشت کنید.","info");
+  }
+});
+
+/* دریافت درخواست‌های اپراتور */
 async function loadRequests() {
   clearMessage("operatorMessage");
   $("requestsList").innerHTML = "<p>در حال دریافت درخواست‌ها...</p>";
 
   try {
-    const { data, error } = await db
+    const {data,error} = await db
       .from("insurance_requests")
       .select("*")
-      .order("created_at", { ascending: false });
+      .order("created_at",{ascending:false});
 
     if (error) throw error;
 
-    if (!data || data.length === 0) {
-      $("requestsList").innerHTML = "<p>هنوز درخواستی ثبت نشده است.</p>";
+    if (!data || !data.length) {
+      $("requestsList").innerHTML = "<p>درخواستی وجود ندارد.</p>";
       return;
     }
 
     $("requestsList").innerHTML = "";
 
-    for (const request of data) {
-      const container = document.createElement("div");
-      container.className = "request";
+    data.forEach(r => {
+      const div = document.createElement("div");
+      div.className = "request";
 
-      container.innerHTML = `
-        <h3>درخواست ${escapeHTML(request.tracking_code)}</h3>
-        <p><strong>نام مشتری:</strong> ${escapeHTML(request.customer_name)}</p>
-        <p><strong>موبایل:</strong> ${escapeHTML(request.phone)}</p>
-        <p><strong>نوع بیمه:</strong> ${escapeHTML(request.insurance_type)}</p>
-        <p><strong>توضیحات:</strong> ${escapeHTML(request.description || "ندارد")}</p>
-        <p><strong>تاریخ ثبت:</strong> ${escapeHTML(formatDate(request.created_at))}</p>
+      div.innerHTML = `
+        <h3>${escapeHTML(r.insurance_type)} - ${escapeHTML(r.tracking_code)}</h3>
+        <p>نام: ${escapeHTML(r.customer_name)}</p>
+        <p>موبایل: ${escapeHTML(r.phone)}</p>
+        <p>توضیحات: ${escapeHTML(r.description || "ندارد")}</p>
+        <p>تاریخ: ${escapeHTML(formatDate(r.created_at))}</p>
 
-        <label>وضعیت درخواست</label>
-        <select class="request-status">
-          <option value="در انتظار بررسی">در انتظار بررسی</option>
-          <option value="در حال بررسی">در حال بررسی</option>
-          <option value="نیاز به اطلاعات بیشتر">نیاز به اطلاعات بیشتر</option>
-          <option value="پیشنهاد ارسال شد">پیشنهاد ارسال شد</option>
-          <option value="تکمیل شد">تکمیل شد</option>
-          <option value="لغو شد">لغو شد</option>
+        <label>وضعیت</label>
+        <select class="status">
+          <option>در انتظار بررسی</option>
+          <option>در حال بررسی</option>
+          <option>نیاز به اطلاعات بیشتر</option>
+          <option>پیشنهاد ارسال شد</option>
+          <option>تکمیل شد</option>
+          <option>لغو شد</option>
         </select>
 
         <label>شرکت بیمه</label>
-        <input class="request-insurer" type="text" maxlength="150"
-               value="${escapeHTML(request.insurer || "بیمه معلم")}">
+        <input class="insurer" maxlength="150">
 
-        <label>مبلغ حق‌بیمه (تومان)</label>
-        <input class="request-premium" type="number" min="0" step="1"
-               value="${request.premium_toman == null ? "" : escapeHTML(request.premium_toman)}">
+        <label>مبلغ حق‌بیمه به تومان</label>
+        <input class="premium" type="number" min="0">
 
         <label>یادداشت اپراتور</label>
-        <textarea class="request-note" maxlength="3000">${escapeHTML(request.operator_note || "")}</textarea>
+        <textarea class="note" maxlength="3000"></textarea>
 
-        <button type="button" class="save-request">ذخیره تغییرات</button>
-        <div class="request-save-message message"></div>
+        <button class="save">ذخیره تغییرات</button>
+        <div class="save-message message"></div>
 
-        <div class="request-files">
-          <p><strong>فایل‌های پیوست:</strong></p>
-          <p>برای دریافت فایل‌ها، دکمه زیر را بزنید.</p>
-          <button type="button" class="secondary view-files">نمایش فایل‌های پیوست</button>
-          <div class="files-list"></div>
-        </div>
+        <hr>
+        <button class="secondary files-button">نمایش فایل‌های پیوست</button>
+        <div class="files-list"></div>
       `;
 
-      const statusSelect = container.querySelector(".request-status");
-      statusSelect.value = request.status || "در انتظار بررسی";
+      div.querySelector(".status").value =
+        r.status || "در انتظار بررسی";
 
-      container.querySelector(".save-request").addEventListener("click", async function() {
-        await saveRequest(request.id, container);
-      });
+      div.querySelector(".insurer").value =
+        r.insurer || "بیمه معلم";
 
-      container.querySelector(".view-files").addEventListener("click", async function() {
-        await showRequestFiles(request.tracking_code, container);
-      });
+      div.querySelector(".premium").value =
+        r.premium_toman ?? "";
 
-      $("requestsList").appendChild(container);
-    }
+      div.querySelector(".note").value =
+        r.operator_note || "";
 
-  } catch (error) {
+      div.querySelector(".save").addEventListener("click",() =>
+        saveRequest(r.id,div)
+      );
+
+      div.querySelector(".files-button").addEventListener("click",() =>
+        showFiles(r.tracking_code,div)
+      );
+
+      $("requestsList").appendChild(div);
+    });
+
+  } catch(err) {
     $("requestsList").innerHTML = "";
-    showMessage(
-      "operatorMessage",
-      "دریافت درخواست‌ها ناموفق بود: " + error.message,
-      "error"
-    );
+    message("operatorMessage","خطا در دریافت درخواست‌ها: " + err.message,"error");
   }
 }
 
-/* ذخیره تغییرات اپراتور */
-async function saveRequest(requestId, container) {
-  const button = container.querySelector(".save-request");
-  const message = container.querySelector(".request-save-message");
-
-  button.disabled = true;
-  message.className = "message info";
-  message.textContent = "در حال ذخیره...";
+/* ذخیره تغییرات */
+async function saveRequest(id,div) {
+  const btn = div.querySelector(".save");
+  const msg = div.querySelector(".save-message");
+  btn.disabled = true;
 
   try {
-    const status = container.querySelector(".request-status").value;
-    const insurer = container.querySelector(".request-insurer").value.trim();
-    const premiumText = container.querySelector(".request-premium").value.trim();
-    const operatorNote = container.querySelector(".request-note").value.trim();
-
+    const premiumText = div.querySelector(".premium").value.trim();
     let premium = null;
 
     if (premiumText !== "") {
       premium = Number(premiumText);
-
-      if (!Number.isFinite(premium) || premium < 0) {
-        throw new Error("مبلغ حق‌بیمه معتبر نیست.");
-      }
+      if (!Number.isFinite(premium) || premium < 0)
+        throw new Error("مبلغ معتبر نیست.");
     }
 
-    const { error } = await db
+    const {error} = await db
       .from("insurance_requests")
       .update({
-        status: status,
-        insurer: insurer,
-        premium_toman: premium,
-        operator_note: operatorNote,
-        updated_at: new Date().toISOString()
+        status:div.querySelector(".status").value,
+        insurer:div.querySelector(".insurer").value.trim(),
+        premium_toman:premium,
+        operator_note:div.querySelector(".note").value.trim(),
+        updated_at:new Date().toISOString()
       })
-      .eq("id", requestId);
+      .eq("id",id);
 
     if (error) throw error;
 
-    message.className = "message success";
-    message.textContent = "تغییرات با موفقیت ذخیره شد.";
+    msg.className = "message success";
+    msg.textContent = "تغییرات ذخیره شد.";
 
-  } catch (error) {
-    message.className = "message error";
-    message.textContent = "خطا در ذخیره: " + error.message;
+  } catch(err) {
+    msg.className = "message error";
+    msg.textContent = "خطا در ذخیره: " + err.message;
   } finally {
-    button.disabled = false;
+    btn.disabled = false;
   }
 }
 
-/* نمایش فایل‌های پیوست */
-async function showRequestFiles(trackingCode, container) {
-  const list = container.querySelector(".files-list");
-  list.innerHTML = "<p>در حال دریافت فایل‌ها...</p>";
+/* مشاهده فایل‌ها */
+async function showFiles(code,div) {
+  const list = div.querySelector(".files-list");
+  list.textContent = "در حال دریافت فایل‌ها...";
 
   try {
-    const { data, error } = await db.storage
-      .from(STORAGE_BUCKET)
-      .list(trackingCode);
-
+    const {data,error} = await db.storage.from(BUCKET).list(code);
     if (error) throw error;
 
-    if (!data || data.length === 0) {
-      list.innerHTML = "<p>فایلی برای این درخواست پیدا نشد.</p>";
+    list.innerHTML = "";
+
+    if (!data || !data.length) {
+      list.textContent = "فایلی وجود ندارد.";
       return;
     }
-
-    list.innerHTML = "";
 
     for (const file of data) {
       if (!file.name || file.name === ".emptyFolderPlaceholder") continue;
 
-      const path = trackingCode + "/" + file.name;
-
-      const { data: signedData, error: signedError } = await db.storage
-        .from(STORAGE_BUCKET)
-        .createSignedUrl(path, 300);
+      const path = code + "/" + file.name;
+      const {data:signed,error:signedError} = await db.storage
+        .from(BUCKET).createSignedUrl(path,300);
 
       if (signedError) {
-        const errorLine = document.createElement("p");
-        errorLine.textContent = "خطا در ایجاد لینک فایل: " + signedError.message;
-        list.appendChild(errorLine);
+        const p = document.createElement("p");
+        p.textContent = signedError.message;
+        list.appendChild(p);
         continue;
       }
 
-      const link = document.createElement("a");
-      link.className = "file-link";
-      link.href = signedData.signedUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "باز کردن فایل: " + file.name;
-
-      list.appendChild(link);
+      const a = document.createElement("a");
+      a.href = signed.signedUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "باز کردن " + file.name;
+      list.appendChild(a);
       list.appendChild(document.createElement("br"));
     }
 
-  } catch (error) {
-    list.textContent = "خطا در دریافت فایل‌ها: " + error.message;
+  } catch(err) {
+    list.textContent = "خطا: " + err.message;
   }
 }
 
-/* به‌روزرسانی و خروج */
-$("refreshButton").addEventListener("click", loadRequests);
+/* خروج اپراتور */
+$("refreshButton").addEventListener("click",loadRequests);
 
-$("logoutButton").addEventListener("click", async function() {
-  try {
-    await db.auth.signOut();
-  } catch (error) {
-    console.error(error);
-  }
-
+$("logoutButton").addEventListener("click",async () => {
+  await db.auth.signOut();
   currentUser = null;
   currentRole = null;
   $("requestsList").innerHTML = "";
-  showSection("loginSection");
-  showMessage("loginMessage", "از حساب کاربری خارج شدید.", "success");
+  showSection("operatorLoginSection");
+  message("operatorLoginMessage","از حساب خارج شدید.","success");
 });
-
-/* شروع برنامه */
-if (!initializeSupabase()) {
-  console.error("Supabase initialization failed.");
-}
 </script>
-
 </body>
 </html>
