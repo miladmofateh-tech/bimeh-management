@@ -110,8 +110,13 @@ document.getElementById("requestForm").addEventListener("submit",function(e){
     return;
   }
 
-  document.getElementById("tracking").textContent=request.code;
-  document.getElementById("success").style.display="block";
+  const success = document.getElementById("success");
+const tracking = document.getElementById("tracking");
+
+tracking.textContent = request.code;
+success.style.display = "block";
+
+alert("کد پیگیری شما: " + request.code);
   document.getElementById("requestForm").reset();
 });
 
